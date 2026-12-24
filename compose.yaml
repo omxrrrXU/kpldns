@@ -1,0 +1,30 @@
+services:
+  kpldns:
+    build: .
+    restart: unless-stopped
+    environment:
+      KPLDNS_DOH_URL: ${KPLDNS_DOH_URL:-https://cloudflare-dns.com/dns-query}
+      KPLDNS_CACHE_SIZE: ${KPLDNS_CACHE_SIZE:-512}
+      KPLDNS_RATE_PER_SECOND: ${KPLDNS_RATE_PER_SECOND:-20}
+      KPLDNS_BURST: ${KPLDNS_BURST:-100}
+    expose:
+      - "8053"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - kpldns
+    environment:
+      KPLDNS_DOMAIN: ${KPLDNS_DOMAIN:?Set KPLDNS_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
