@@ -1,0 +1,12 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    KPLDNS_BIND=0.0.0.0 \
+    KPLDNS_HTTP_PORT=8053
+
+WORKDIR /app
+COPY kpldns.py doh_server.py ./
+USER 10001:10001
+EXPOSE 8053
+CMD ["python", "doh_server.py"]
