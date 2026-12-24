@@ -1,0 +1,10 @@
+{$KPLDNS_DOMAIN} {
+    @doh path /dns-query
+    request_body @doh {
+        max_size 65535
+    }
+    encode zstd gzip
+    reverse_proxy kpldns:8053 {
+        header_up X-Forwarded-For {http.request.remote.host}
+    }
+}
