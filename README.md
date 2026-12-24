@@ -8,6 +8,13 @@ DNS caching can make repeat lookups faster. It does not increase your internet b
 
 You need Python 3.10 or newer. KPLDNS uses only Python's standard library.
 
+Clone the repository first:
+
+```text
+git clone https://github.com/omxrrrXU/kpldns.git
+cd kpldns
+```
+
 ```text
 python kpldns.py
 ```
@@ -64,7 +71,7 @@ Install Python and `dig` in Termux:
 
 ```sh
 pkg update
-pkg install python dnsutils
+pkg install git python dnsutils
 ```
 
 Start KPLDNS on its unprivileged port:
